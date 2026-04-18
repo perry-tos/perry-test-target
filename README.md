@@ -1,6 +1,6 @@
 # ecommerce-api
 
-E-commerce payment processing service built on Express and the AcmePay SDK.
+E-commerce payment processing service which is built on Express and the AcmePay SDK.
 
 ## Stack
 
