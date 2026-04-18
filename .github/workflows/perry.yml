@@ -18,6 +18,6 @@ jobs:
             package.json
             **/package.json
           sparse-checkout-cone-mode: false
-      - uses: perry-tos/edge-bot@v1.0.1
+      - uses: perry-tos/edge-bot@v1.0.2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
