@@ -1,12 +1,8 @@
-name: Perry
+name: Perry — ToS Change Watcher
 
 on:
-  push:
-    paths: ['package.json']
-    branches: [main]
   repository_dispatch:
-    types: [perry-advisory]
-  workflow_dispatch:
+    types: [tos_alert_broadcast]
 
 permissions:
   contents: read
@@ -18,9 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: 'package.json'
+          sparse-checkout: |
+            package.json
+            **/package.json
           sparse-checkout-cone-mode: false
-
-      - uses: perry/perry-action@v1
+      - uses: perry-tos/edge-bot@v1.0.1
         with:
-          api-url: ${{ vars.PERRY_API_URL }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
